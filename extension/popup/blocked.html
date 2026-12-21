@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Use Brave instead — rai</title>
+  <link rel="stylesheet" href="blocker.css">
+  <link rel="stylesheet" href="blocked.css">
+  <script src="blocked.js" defer></script>
+</head>
+<body>
+  <main>
+    <header><span class="wordmark">rai</span></header>
+    <h1>Use Brave browser instead.</h1>
+    <p id="site-name">This website is on your blocklist.</p>
+    <p>This site is blocked in Chrome. Open it in Brave when you want to visit.</p>
+    <div id="link-controls" hidden>
+      <div id="brave-controls" hidden>
+        <a id="open-brave" class="open-brave" aria-describedby="brave-hint">Open in Brave</a>
+        <p id="brave-hint" class="hint">Allow “rai Open in Brave” if Chrome asks. If nothing opens, use Copy link below.</p>
+      </div>
+      <label for="original-url">Your link</label>
+      <input id="original-url" type="text" readonly>
+      <button id="copy-link" type="button">Copy link for Brave</button>
+      <p id="copy-status" role="status" aria-live="polite"></p>
+    </div>
+    <a href="blocker.html" target="_blank" rel="noopener">Manage blocked sites</a>
+  </main>
+</body>
+</html>

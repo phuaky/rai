@@ -1,0 +1,59 @@
+:root {
+  color-scheme: light;
+  --paper: #f5f4f0;
+  --ink: #1a1a1a;
+  --muted: #625f57;
+  --line: #dedbd3;
+  --accent: #1740c7;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+* { box-sizing: border-box; }
+body { width: 380px; margin: 0; font-size: 14px; line-height: 1.5; }
+main { padding: 20px; }
+header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 24px; }
+.wordmark { font-size: 23px; font-weight: 800; letter-spacing: -1px; }
+.label { font-size: 11px; font-weight: 500; color: var(--muted); }
+h1 { font-size: 25px; letter-spacing: -0.7px; line-height: 1.15; margin: 0 0 8px; }
+h2 { font-size: 14px; margin: 0 0 10px; }
+p { margin: 0 0 12px; }
+.intro, .hint { color: var(--muted); }
+.hint { font-size: 12px; margin: 6px 0 0; }
+.switch-row { border-block: 1px solid var(--line); padding: 14px 0; display: flex; align-items: center; justify-content: space-between; margin: 20px 0; }
+.switch-row strong { font-size: 12px; color: var(--muted); margin-left: 8px; font-weight: 400; }
+#enabled { width: 20px; height: 20px; accent-color: var(--accent); cursor: pointer; }
+.current { margin-bottom: 22px; }
+#current-domain { font-size: 16px; font-weight: 600; overflow-wrap: anywhere; margin-bottom: 10px; }
+button, input { font: inherit; }
+button { padding: 9px 12px; border: 1px solid var(--ink); border-radius: 4px; background: transparent; color: var(--ink); cursor: pointer; }
+button:hover:enabled { background: var(--ink); color: var(--paper); }
+button:disabled { opacity: 0.5; cursor: default; }
+button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+#block-current { width: 100%; }
+form { margin-bottom: 22px; }
+form label { display: block; font-weight: 600; margin-bottom: 8px; }
+.input-row { display: flex; gap: 8px; }
+#domain { flex: 1; min-width: 0; background: #fefdfb; padding: 9px; border: 1px solid var(--line); border-radius: 4px; }
+#domain::placeholder { font-size: 12px; }
+#count { font-weight: 400; color: var(--muted); margin-left: 5px; }
+#domains { list-style: none; padding: 0; margin: 0; max-height: 190px; overflow-y: auto; }
+#domains li { display: flex; align-items: center; gap: 12px; justify-content: space-between; border-top: 1px solid var(--line); padding: 10px 0; }
+#domains span { overflow-wrap: anywhere; min-width: 0; }
+#domains button { flex-shrink: 0; font-size: 12px; padding: 5px 8px; border-color: var(--line); }
+.schedule { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); }
+.schedule-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.schedule-head h2 { margin: 0; }
+.schedule-head #schedule-status { margin-left: 6px; font-weight: 400; }
+#schedule-enabled { width: 20px; height: 20px; accent-color: var(--accent); cursor: pointer; }
+.schedule-times { display: flex; gap: 10px; margin-bottom: 12px; }
+.schedule-times label { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 12px; color: var(--muted); }
+.schedule-times input[type="time"] { background: #fefdfb; padding: 6px 8px; border: 1px solid var(--line); border-radius: 4px; color: var(--ink); font-size: 13px; }
+.schedule-sites-label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 13px; }
+#schedule-domains { flex: 1; min-width: 0; background: #fefdfb; padding: 8px 9px; border: 1px solid var(--line); border-radius: 4px; font-size: 13px; }
+#message { padding: 10px 12px; border-left: 2px solid var(--accent); background: #fefdfb; font-size: 13px; overflow-wrap: anywhere; }
+#message[data-error="true"] { border-left-color: var(--ink); font-weight: 600; }
+details { margin-top: 22px; border-top: 1px solid var(--line); padding-top: 12px; font-size: 12px; color: var(--muted); }
+summary { cursor: pointer; color: var(--ink); }
+details p { margin: 10px 0 0; }
+@media (max-width: 379px) { body { width: 100%; } main { padding: 18px; } }

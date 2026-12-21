@@ -1,0 +1,16 @@
+{
+  "name": "rai",
+  "version": "2.2.0",
+  "description": "Local-first AI feed filter for X and YouTube, Chrome site blocker, and local saved-tweet search.",
+  "license": "MIT",
+  "scripts": {
+    "test": "bun test",
+    "raid": "bun scripts/raid.ts",
+    "search:tweets": "bun scripts/tweet-search.ts search",
+    "index:tweets": "bun scripts/tweet-search.ts sync --embed"
+  },
+  "devDependencies": {
+    "@happy-dom/global-registrator": "^20.8.9",
+    "fake-indexeddb": "^6.2.5"
+  }
+}

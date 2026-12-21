@@ -1,0 +1,80 @@
+{
+  "manifest_version": 3,
+  "name": "rai — local AI feed filter",
+  "version": "2.2.0",
+  "description": "Local AI feed filter. On X: signal stays, noise disappears. On YouTube: worthwhile videos stay, distractions blur.",
+  "permissions": ["storage", "unlimitedStorage", "declarativeNetRequest", "activeTab", "webNavigation"],
+  "action": {
+    "default_title": "rai — site blocker",
+    "default_popup": "popup/blocker.html"
+  },
+  "host_permissions": [
+    "https://x.com/*",
+    "https://twitter.com/*",
+    "https://www.youtube.com/*",
+    "https://m.youtube.com/*",
+    "http://localhost:11435/*",
+    "http://127.0.0.1:11435/*",
+    "http://localhost:11437/*",
+    "http://127.0.0.1:11437/*"
+  ],
+  "background": {
+    "service_worker": "background/worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://x.com/*", "https://twitter.com/*"],
+      "js": [
+        "content/x/net-tap.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://x.com/*", "https://twitter.com/*"],
+      "js": [
+        "lib/trends.js",
+        "lib/memory.js",
+        "lib/thread-context.js",
+        "lib/config.js",
+        "content/core/classifier.js",
+        "content/core/hider.js",
+        "content/core/filter-control.js",
+        "content/core/indicator.js",
+        "content/core/hopnudge.js",
+        "content/x/prefilter.js",
+        "content/x/detector.js",
+        "content/x/threadcontext.js",
+        "content/x/watch-topics.js",
+        "content/x/watch.js",
+        "content/x/main.js"
+      ],
+      "css": ["content/core/styles.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": [
+        "lib/trends.js",
+        "lib/memory.js",
+        "lib/config.js",
+        "content/core/classifier.js",
+        "content/core/hider.js",
+        "content/core/filter-control.js",
+        "content/core/indicator.js",
+        "content/core/hopnudge.js",
+        "content/youtube/prefilter.js",
+        "content/youtube/policy.js",
+        "content/youtube/detector.js",
+        "content/youtube/main.js"
+      ],
+      "css": ["content/core/styles.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

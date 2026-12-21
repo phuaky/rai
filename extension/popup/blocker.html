@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>rai — Site blocker</title>
+  <link rel="stylesheet" href="blocker.css">
+  <script src="../lib/site-blocker.js" defer></script>
+  <script src="blocker.js" defer></script>
+</head>
+<body>
+  <main>
+    <header><span class="wordmark">rai</span><span class="label">Your attention, protected.</span></header>
+    <p><a href="../trends/index.html" target="_blank">View X + YouTube trends →</a></p>
+    <h1>Block distracting sites.</h1>
+    <p class="intro">Choose the sites you want to stay away from.</p>
+    <div class="switch-row">
+      <label for="enabled">Site blocking <strong id="status">Loading…</strong></label>
+      <input id="enabled" type="checkbox" role="switch" disabled>
+    </div>
+    <section class="current" aria-labelledby="current-heading">
+      <h2 id="current-heading" class="label">This tab</h2>
+      <p id="current-domain">Reading this tab…</p>
+      <button id="block-current" type="button" disabled>Block this site</button>
+    </section>
+    <form id="add-form">
+      <label for="domain">Add a site</label>
+      <div class="input-row">
+        <input id="domain" type="text" placeholder="reddit.com or a website URL" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="2048" aria-describedby="domain-hint" required disabled>
+        <button id="add" type="submit" disabled>Add site</button>
+      </div>
+      <p id="domain-hint" class="hint">Blocks the whole domain, including its subdomains.</p>
+    </form>
+    <p id="message" role="status" aria-live="polite" hidden></p>
+    <section aria-labelledby="list-heading">
+      <h2 id="list-heading">Your blocklist <span id="count">0</span></h2>
+      <p id="empty" class="hint">No sites added yet.</p>
+      <ul id="domains" aria-label="Blocked sites"></ul>
+    </section>
+    <section class="schedule" aria-labelledby="schedule-heading">
+      <div class="schedule-head">
+        <h2 id="schedule-heading">Curfew schedule <span id="schedule-status" class="label">Off</span></h2>
+        <input id="schedule-enabled" type="checkbox" role="switch" aria-label="Curfew schedule" disabled>
+      </div>
+      <div class="schedule-times">
+        <label for="schedule-start">From <input id="schedule-start" type="time" value="23:00" disabled></label>
+        <label for="schedule-end">Until <input id="schedule-end" type="time" value="07:00" disabled></label>
+      </div>
+      <div class="schedule-sites">
+        <label for="schedule-domains" class="schedule-sites-label">Scheduled sites</label>
+        <div class="input-row">
+          <input id="schedule-domains" type="text" placeholder="x.com, youtube.com" autocomplete="off" autocapitalize="none" spellcheck="false" disabled>
+          <button id="schedule-save" type="button" disabled>Save</button>
+        </div>
+        <p class="hint">Blocked automatically during curfew hours (local time).</p>
+      </div>
+    </section>
+    <details>
+      <summary>How blocking works</summary>
+      <p>Blocks new visits and reloads in this Chrome profile. “Block this site” also reloads this tab when blocking is on. Other open tabs stay visible until you reload or navigate.</p>
+      <p>Chrome or rai displays a blocked-page message. This also covers cached pages and navigation inside an already-open site. Remove the site or pause blocking here, then visit the site again.</p>
+      <p>Blocking works only in the Chrome profile where rai is installed. Opening this popup file in another browser or in Codex cannot control Chrome. Your list is saved on this device. The X and YouTube feed filters have their own controls.</p>
+    </details>
+  </main>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rai — Daily trends</title>
+<link rel="stylesheet" href="trends.css">
+<script src="../lib/trends.js" defer></script><script src="trends.js" defer></script>
+</head>
+<body><main>
+<header><a class="brand" href="index.html">rai</a><span>YOUR ATTENTION, OVER TIME</span></header>
+<div class="heading"><div><h1>Daily trends</h1><p>What you saw. What rai filtered. Where your time went.</p></div>
+<label>Period <select id="range"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option></select></label></div>
+<p id="status" role="status">Loading your history…</p>
+<div id="platforms"></div>
+<footer><p>Time means time with the site tab visible, including reading and video browsing. Background audio is excluded. Multiple visible windows can overlap.</p>
+<p>Shown and hidden are feed-filter decisions; hidden includes blurred YouTube videos. Reply screening and later memory collapses are excluded. Recovered log days count unique items per day; newer totals follow the live feed counters, which may include cache replays.</p>
+<p>Dates use this device’s local timezone. “—” means no saved value, not zero. Older daily time was not retained. Open or refresh X and YouTube after reloading rai to recover their saved decision logs. History stays in this browser profile.</p></footer>
+</main></body></html>

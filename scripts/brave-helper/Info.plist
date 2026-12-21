@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>CFBundleExecutable</key><string>rai-brave</string>
+  <key>CFBundleIdentifier</key><string>local.rai.open-in-brave</string>
+  <key>CFBundleName</key><string>rai Open in Brave</string>
+  <key>CFBundlePackageType</key><string>APPL</string>
+  <key>CFBundleVersion</key><string>1</string>
+  <key>LSUIElement</key><true/>
+  <key>NSHighResolutionCapable</key><true/>
+  <key>CFBundleURLTypes</key><array><dict>
+    <key>CFBundleURLName</key><string>Open a web link in Brave</string>
+    <key>CFBundleURLSchemes</key><array><string>rai-brave</string></array>
+  </dict></array>
+</dict></plist>
